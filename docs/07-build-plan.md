@@ -67,7 +67,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** the SDK-style `.csproj`, `Directory.Build.props`, `global.json`, `.slnx` solutions, local dotnet tools, and how GitHub Actions runs .NET.
 
-**Steps**
+#### Steps
+
 1. Create the GitHub repo `ipamo`. Add `.gitignore` (`dotnet new gitignore`, plus `.env`), `.editorconfig`, and the `docs/` folder with all approved docs.
 2. Add `global.json` pinning the .NET 10 SDK, and `Directory.Build.props` with:
    - `Nullable` enabled
@@ -81,11 +82,12 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 6. `dotnet new tool-manifest`, then `dotnet tool install dotnet-ef` and `dotnet tool install dotnet-reportgenerator-globaltool`. Both are local tools pinned in `.config/dotnet-tools.json`.
 7. Add `.github/workflows/ci.yml` (checkout → setup .NET from `global.json` → restore → build → test) and `.github/dependabot.yml` (NuGet, GitHub Actions, Docker). Enable secret scanning and push protection on the repo.
 
-**Definition of done**
+#### Definition of done
+
 - [x] `dotnet build` has 0 warnings, and `dotnet test` is green (placeholder test).
 - [x] `docker compose up -d` gives a healthy Postgres container.
 - [x] `dotnet run` → `https://localhost:7180/health` returns `Healthy`.
-- [ ] CI is green on `main`.
+- [x] CI is green on `main`.
 
 ---
 
@@ -97,7 +99,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** dependency injection and service lifetimes (scoped DbContext), the Options pattern with startup validation, EF Core's DbContext and migrations workflow, `TimeProvider`, `WebApplicationFactory`, Testcontainers.
 
-**Steps**
+#### Steps
+
 1. Add the packages: EF Core, Npgsql, `EFCore.NamingConventions`, and the EF Core health check.
 2. Create `IIpamoDbContext` (Application/Abstractions) and `IpamoDbContext` (Infrastructure/Data). Add the snake_case naming convention.
 3. Create `Infrastructure/DependencyInjection.cs` (`AddInfrastructure`) with a validated `ConnectionStrings:Ipamo` and `TimeProvider.System`. Register the audit-timestamp `SaveChanges` interceptor (it has no entities to act on yet).
@@ -108,7 +111,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
    - `HasPendingModelChanges()` is false
    - architecture rules A1–A4 (they pass trivially now, and protect every later milestone)
 
-**Definition of done**
+#### Definition of done
+
 - [ ] The app fails to start if the connection string is missing, with a clear error.
 - [ ] Integration tests start their own Postgres container, pass, and leave nothing running.
 - [ ] Architecture tests A1–A4 are in place and green.
@@ -124,14 +128,16 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** the middleware pipeline and why its order matters, `IExceptionHandler`, ProblemDetails, System.Text.Json options, the built-in OpenAPI document plus Swagger UI.
 
-**Steps**
+#### Steps
+
 1. Exceptions: `BusinessRuleException` (Domain/Common), `NotFoundException` and `ConflictException` (Application/Common). Add `Api/Errors/ProblemDetailsExceptionHandler`, which maps them to `status`, `code`, `ruleId` and `traceId`. Make `[ApiController]` validation responses use `code: validation.failed`.
 2. JSON: camelCase, string enums with no integers, and `UnmappedMemberHandling.Disallow`. Set a 256 KB request body limit.
 3. Security-headers middleware. Use the pipeline order from doc 02 §6.
 4. `AddOpenApi()` plus Swagger UI, in Development only.
 5. Tests: S12, S13, S14, the ProblemDetails shape for a thrown `NotFoundException` (via a temporary test-only endpoint, or deferred to M5), and `GET /openapi/v1.json` → `200`.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] No response leaks a stack trace outside Development.
 - [ ] Swagger UI loads at `/swagger` in Development.
 - [ ] Tests S12–S14 are green.
@@ -146,7 +152,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** ASP.NET Core Identity's building blocks (`UserManager`, password hashers and validators), how a JWT is built, signed and validated, authentication vs. authorization, fallback policies, the rate limiter.
 
-**Steps**
+#### Steps
+
 1. `ApplicationUser`, `IdentityUserContext`, and the `OwnerProfile` domain entity. Migration: `AddIdentityAndOwnerProfiles`. Read it before committing.
 2. `IIdentityService` and `ITokenService` (Application), with their Infrastructure implementations.
 3. Password policy, including the blocklist validator (embed the list as a resource).
@@ -156,7 +163,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 7. `GET /api/profile`.
 8. Tests: S1–S5, S9, S10, S11 (auth by default), S15.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] Registering in Swagger, clicking Authorize and calling `GET /api/profile` works end to end.
 - [ ] S11 passes, so no endpoint is reachable without a token unless documented.
 - [ ] Startup fails with a signing key shorter than 64 bytes.
@@ -171,14 +179,16 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** opaque tokens vs. JWTs, hashing for storage, token rotation and reuse detection, time zones in .NET (`TimeZoneInfo`, IANA IDs).
 
-**Steps**
+#### Steps
+
 1. `RefreshToken` entity and migration `AddRefreshTokens`.
 2. Issue a refresh token at register and login. `POST /api/auth/refresh` with rotation and family revocation on reuse. `POST /api/auth/logout`.
 3. `PUT /api/profile` (validate the time zone), and `POST /api/profile/password` (revokes all refresh tokens).
 4. `IOwnerClock` (Application) and `OwnerClock` (Infrastructure). Its unit test covers the Edmonton and Tokyo cases from BR-06 #2 and #3 at the clock level.
 5. Tests: S6, S7, S8, plus profile tests (invalid time zone → `422`).
 
-**Definition of done**
+#### Definition of done
+
 - [ ] The full session cycle works: login → refresh → refresh → logout → refresh fails.
 - [ ] No raw refresh token is stored in the database (check with `psql`).
 
@@ -192,7 +202,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** EF Core global query filters (and the captured-value trap), alternate keys and composite FKs, idempotent endpoints.
 
-**Steps**
+#### Steps
+
 1. `OwnedEntity` base (Domain/Common) and the `Category` entity with name normalisation. Configuration: alternate key `(owner_id, id)`, unique `(owner_id, normalized_name)`, query filter. Migration: `AddCategories`.
 2. Seed the default categories during registration, in the same transaction.
 3. `CategoryService` and `CategoriesController`: list, create, rename, archive, restore.
@@ -202,7 +213,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
    - the **captured-value trap** test
    - DB backstop for the unique index
 
-**Definition of done**
+#### Definition of done
+
 - [ ] A new owner sees exactly 8 default categories, and another owner sees none of them.
 - [ ] Every category route returns `404` to a second owner.
 
@@ -216,14 +228,16 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** rich domain entities (constructors and methods that enforce invariants), check constraints in EF configuration, composite FK mapping, building a reusable paging/search/sort helper, partial (filtered) unique indexes.
 
-**Steps**
+#### Steps
+
 1. `Equipment` entity, with the `TrackingType` and `ItemCondition` enums. Its invariants are the tracking-type and quantity rules from doc 03. Write the unit tests first.
 2. Configuration: check constraints, composite FK to categories, partial unique index on the serial number. Migration: `AddEquipment`.
 3. A paging helper in `Application/Common/Paging` (validated `page`, `pageSize` and `sort`, plus the envelope).
 4. Equipment endpoints: list with filters, get, create, update, archive and restore. `trackingType` can't be updated. The BR-21 and BR-22 guards are **added in M12**, once rentals exist.
 5. Tests: BR-20 #1–2, BR-23 #3–4, isolation rows, DB backstops for each check constraint, and paging and sort validation.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] Bulk and Individual items can both be created, and invalid combinations get the documented `422` codes.
 - [ ] A `DELETE` returns `405`.
 
@@ -241,7 +255,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Tests:** isolation rows, archive and restore, search.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] Contacts work end to end, and no contact details appear in the logs during the test run.
 
 ---
@@ -254,14 +269,16 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** aggregates (a `Rental` controls its `RentalItem`s), one-to-many configuration, calculated properties versus stored ones, decimal arithmetic, mapping to nested responses.
 
-**Steps**
+#### Steps
+
 1. `Rental` and `RentalItem` entities with `Rental.Reserve(...)`. Domain unit tests first: BR-01, BR-07 and BR-16.
 2. Configuration: check constraints, status consistency, composite FKs, the `xmin` token. Migration: `AddRentals`.
 3. `RentalService.CreateAsync`: start not in the past (BR-06), active contact and equipment (BR-08), rate snapshot (BR-15), currency snapshot (BR-19).
 4. `GET /api/rentals/{id}` and `GET /api/rentals`, with filters and paging.
 5. Tests: those BRs' cases from doc 06 §7, isolation rows, and DB backstops.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] A reservation can be created and read back with the correct `rentalDays`, `lineFee`, `subtotal` and `total`.
 - [ ] The PR states clearly that double booking is **not yet prevented** (M9).
 
@@ -275,14 +292,16 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** database transactions in EF Core, `SELECT … FOR UPDATE` row locks, raw parameterised SQL (`FromSql`/`SqlQuery`), `generate_series`, and how to write a deterministic concurrency test.
 
-**Steps**
+#### Steps
+
 1. `IEquipmentLocks` (Application) and the Npgsql implementation (Infrastructure). IDs are locked in sorted order, and the query filters on `owner_id`.
 2. `AvailabilityService`: per-day occupancy and availability, following doc 03 §5.1–5.2 exactly (with the overdue `max(due, today)` rule ready for M10).
 3. Wire it into `CreateAsync` inside a transaction: lock → check → insert → commit. Return `409` with the `unavailable[]` array.
 4. `GET /api/equipment/available`.
 5. Tests: BR-02 #1–6 and BR-03 #1–4, including **both concurrency tests**, and the availability isolation row.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] The concurrency tests pass 20 times in a row (`for i in {1..20}; do dotnet test --filter "Category=Concurrency" || break; done`).
 - [ ] You can explain why the lock order is sorted.
 
@@ -296,13 +315,15 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** state transitions as domain methods, optimistic concurrency with `xmin`, mapping `DbUpdateConcurrencyException` to `409`.
 
-**Steps**
+#### Steps
+
 1. Domain: `CheckOut`, `ReturnItems` and `Cancel`, test first (BR-09 to BR-12).
 2. Endpoints: `checkout`, `returns` and `cancel`. Update an Individual item's condition when it's returned.
 3. Make the occupancy rules for returned and overdue lines live (BR-04, BR-05).
 4. Tests: BR-04, BR-05 and BR-09 to BR-12 cases, the double-return concurrency test, and isolation rows.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] A rental can go Reserved → CheckedOut → (partial) → Returned entirely through Swagger.
 - [ ] An early return makes the next day available, as shown by `/available`.
 
@@ -316,13 +337,15 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** all-or-nothing updates, merging child collections in EF Core (matching by key, adding, removing), reusing the availability check while excluding the rental's own lines.
 
-**Steps**
+#### Steps
+
 1. Domain: `EditReservation(...)` and `ChangeDueDate(...)`, test first.
 2. `AvailabilityService` gains an "exclude rental ID" option.
 3. Endpoints: `PUT /api/rentals/{id}`, `change-due-date` and `notes`, all using the M9 lock-and-check transaction.
 4. Tests: BR-25 #1–7 and BR-26 #1–6, including #6 for BR-25 (the rental is unchanged after a failed edit).
 
-**Definition of done**
+#### Definition of done
+
 - [ ] Extending a rental into someone else's booking is refused, and extending into free days reprices the rental.
 
 ---
@@ -335,14 +358,16 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Learn:** read-only query projections (`AsNoTracking`, `Select` into response records), expressing "today" consistently across queries.
 
-**Steps**
+#### Steps
+
 1. `GET /api/rentals/active` and `GET /api/rentals/overdue`, with conflict detection (BR-13, BR-14).
 2. `PUT /api/rentals/{id}/settlement` (BR-17, BR-18).
 3. Guards: archiving equipment or a contact on an active rental (BR-21), and lowering a Bulk quantity below what's committed (BR-22, inside the lock transaction).
 4. Turn on the CI coverage threshold (80% for Domain and Application combined).
 5. Tests: the remaining BR cases and isolation rows for `active` and `overdue`.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] Every BR-01 to BR-26 has at least one test tagged with its rule ID (check with `dotnet test --list-tests`).
 - [ ] CI fails if coverage drops below 80%.
 
@@ -354,7 +379,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 **Read:** doc 01 §8 · doc 05 §11, §12 · doc 06 §10
 
-**Steps**
+#### Steps
+
 1. Go through the doc 05 §11 checklist across the whole codebase, and fix anything it finds.
 2. Compare the OpenAPI document with doc 04, endpoint by endpoint. Fix whichever one is wrong.
 3. Fresh-clone test: follow the README word for word in a new folder, and fix any step that doesn't work.
@@ -362,7 +388,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 5. Update the README status, then tag `v1.0.0` and publish a GitHub release with notes.
 6. Start the **two-week real-use period** (doc 01 §8, "Practical"). Log any issues as GitHub Issues labelled `v1.1`.
 
-**Definition of done**
+#### Definition of done
+
 - [ ] Every box in doc 01 §8 is ticked, except the two-week real-use period, which starts now.
 - [ ] `v1.0.0` is tagged on `main`.
 
