@@ -124,6 +124,7 @@ Archived categories still count toward uniqueness, so they can be un-archived la
 | `created_at`, `updated_at` | timestamptz | no | | |
 
 Check constraints:
+
 - `tracking_type IN ('individual','bulk')`
 - `condition IN ('new','excellent','good','fair','poor','damaged')`
 - `(tracking_type = 'individual' AND quantity_owned = 1) OR (tracking_type = 'bulk' AND quantity_owned >= 1)`
@@ -178,6 +179,7 @@ Contacts are personal information, and §6 covers how they're handled.
 | `xmin` | xid (system column) | | | Optimistic concurrency token, mapped in Infrastructure only (doc 02 §4) |
 
 Check constraints:
+
 - `status IN ('reserved','checked_out','returned','cancelled')`
 - `due_date >= start_date` (BR-01)
 - `checked_out_on IS NULL OR checked_out_on >= start_date` (BR-09)
@@ -214,6 +216,7 @@ Indexes: unique `(owner_id, id)`; `(owner_id, contact_id)`; `(owner_id, status, 
 | `xmin` | xid (system column) | | Concurrency token (prevents double returns) |
 
 Check constraints:
+
 - `quantity >= 1`
 - `day_rate >= 0`
 - `condition_out IS NULL OR condition_out IN (…scale…)`, and likewise for `condition_in`
@@ -223,6 +226,7 @@ Check constraints:
 Indexes: unique `(rental_id, equipment_id)` (BR-07: the same equipment can't appear twice in one rental); `(owner_id, rental_id)`; `(owner_id, equipment_id)` (availability).
 
 **Cross-table rules the database can't check** are enforced in the domain and covered by tests:
+
 - `returned_on >= rentals.checked_out_on` and `returned_on <= today` (BR-10)
 - An Individual item's line must have `quantity = 1`
 - Archived equipment and contacts can't be added (BR-08)

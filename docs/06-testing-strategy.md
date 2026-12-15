@@ -45,6 +45,7 @@ There's no separate end-to-end or UI level in v1, because there's no UI. Integra
 **Scope:** everything under `Domain/`, plus `ArchitectureTests.cs`.
 
 **Style:**
+
 - One test class per entity or behaviour (e.g. `RentalCheckOutTests`, `RentalFeeTests`, `RentalItemReturnTests`).
 - Domain methods receive `DateOnly today` (and any other inputs) as parameters, so tests just pass dates. There's no clock, DI or database.
 - `[Theory]` with `[InlineData]` for boundary tables (dates, quantities, money).
@@ -96,6 +97,7 @@ tests/Ipamo.IntegrationTests/
 ```
 
 **`IpamoApiFactory`** (one per test run, shared through an xUnit collection fixture):
+
 1. Starts `postgres:17` with Testcontainers and a random password.
 2. Overrides configuration:
    - the connection string, pointing at the container
@@ -142,6 +144,7 @@ public async Task BR02_IndividualItem_ReturnDayIsBlocked_NextDayIsFree()
 Format: `{RuleId}_{Subject}_{Scenario}_{ExpectedOutcome}`, or without a rule ID for non-BR tests.
 
 Examples:
+
 - `BR03_BulkItem_RequestExceedsRemainingQuantity_Returns409WithAvailable`
 - `Auth_RefreshToken_ReusedAfterRotation_RevokesFamily`
 
@@ -293,12 +296,13 @@ Setup: owner **A** creates one of every resource. Owner **B** then tries to read
 | `GET /api/rentals/overdue` | A's overdue rentals never appear in B's conflicts |
 
 Two more isolation tests:
+
 - **The captured-value trap (doc 05 §5):** A and B call `GET /api/equipment` alternately, five times each, against the same app instance. Each must only ever see their own items.
 - **Composite FK backstop:** insert an `equipment` row for B that points at A's `category_id` directly. Expect an FK violation.
 
 ## 8. Other required tests
 
-**Auth and security** (`Category=Security`)
+### 8.1 Auth and security (`Category=Security`)
 
 | # | Case | Expected |
 | --- | --- | --- |
@@ -318,12 +322,14 @@ Two more isolation tests:
 | S14 | Security headers present on an API response | All four headers from doc 05 §7 |
 | S15 | Hit an auth endpoint 11 times in a minute | The 11th gets `429` with `Retry-After` |
 
-**Platform**
+### 8.2 Platform
+
 - `GET /health` returns `200` with no details in the body.
 - `GET /openapi/v1.json` returns `200` in Development.
 - **No missing migrations:** `context.Database.HasPendingModelChanges()` is `false`. This catches a model change committed without its migration.
 
-**Architecture** (`Category=Architecture`)
+### 8.3 Architecture (`Category=Architecture`)
+
 - Rules A1–A4 from doc 02 §2.2, one test each.
 
 ## 9. Coverage

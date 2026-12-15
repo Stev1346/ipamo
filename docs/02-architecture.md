@@ -112,6 +112,7 @@ ipamo/
 | A4 | Controllers depend on `Ipamo.Application` only, never on `Ipamo.Infrastructure` or `IpamoDbContext`. | Controllers stay thin and replaceable. |
 
 **Conventions that keep the split mechanical** (checked in code review):
+
 - Types used by another layer are `public`. Use `internal` only within one layer, because `internal` breaks when layers become separate assemblies.
 - Domain entities carry **no attributes** (`[Key]`, `[MaxLength]`…). All mapping lives in `Infrastructure/Data/Configurations/`.
 - Each layer registers its own services in its `DependencyInjection.cs`. `Program.cs` only calls the three extension methods, so they move with their layers.
