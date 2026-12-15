@@ -85,7 +85,7 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 - [x] `dotnet build` has 0 warnings, and `dotnet test` is green (placeholder test).
 - [x] `docker compose up -d` gives a healthy Postgres container.
 - [x] `dotnet run` → `https://localhost:7180/health` returns `Healthy`.
-- [ ] CI is green on `main`.
+- [x] CI is green on `main`.
 
 ---
 
