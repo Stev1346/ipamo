@@ -1,6 +1,6 @@
 # 03 – Data Model
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** [01 – Product scope](01-product-scope.md) (business rules BR-xx) · [02 – Architecture](02-architecture.md) · [05 – Auth & security](05-auth-and-security.md)
 
 This document defines every table, column, relationship, constraint and index in v1, and the exact rules for **availability**, the calculation most of the business rules depend on.

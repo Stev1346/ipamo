@@ -1,6 +1,6 @@
 # 04 – API Specification
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** [01 – Product scope](01-product-scope.md) (BR-xx) · [03 – Data model](03-data-model.md) (§5 calculations) · [05 – Auth & security](05-auth-and-security.md)
 
 This document defines every v1 endpoint: its request and response shapes, status codes and errors. The running app's OpenAPI document (`/openapi/v1.json`) must match it. If they differ, one of them gets fixed in the same pull request.

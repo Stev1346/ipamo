@@ -1,6 +1,6 @@
 # 07 – Build Plan
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** every doc. Each milestone lists exactly which docs and sections to read.
 
 v1 is built in **14 small milestones, one feature at a time.** Each milestone ends in a merged pull request with green CI, and none starts until the previous one is merged.
@@ -73,7 +73,8 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
    - `Nullable` enabled
    - `TreatWarningsAsErrors` on
    - `AnalysisLevel` set to `latest-recommended`
-   - `NuGetAudit` set to `all`
+   - `EnforceCodeStyleInBuild` on, so the `.editorconfig` style rules run in `dotnet build` and CI, not only in the editor
+   - `NuGetAudit` on, with `NuGetAuditMode` set to `all` (doc 05 §10)
 3. Create `Ipamo.slnx`, `src/Ipamo.Api` (`dotnet new webapi --use-controllers`), `tests/Ipamo.UnitTests` and `tests/Ipamo.IntegrationTests`. Set `RootNamespace` to `Ipamo`, and create the empty `Domain/`, `Application/`, `Infrastructure/` and `Api/` folders. Delete the template's WeatherForecast code.
 4. Set the `https` launch profile to `https://localhost:7180`. Map `GET /health` (no database check yet).
 5. Add `docker-compose.yml` (`postgres:17`, port `5433:5432`, a healthcheck, a named volume) and `.env.example`.
@@ -81,9 +82,9 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 7. Add `.github/workflows/ci.yml` (checkout → setup .NET from `global.json` → restore → build → test) and `.github/dependabot.yml` (NuGet, GitHub Actions, Docker). Enable secret scanning and push protection on the repo.
 
 **Definition of done**
-- [ ] `dotnet build` has 0 warnings, and `dotnet test` is green (placeholder test).
-- [ ] `docker compose up -d` gives a healthy Postgres container.
-- [ ] `dotnet run` → `https://localhost:7180/health` returns `Healthy`.
+- [x] `dotnet build` has 0 warnings, and `dotnet test` is green (placeholder test).
+- [x] `docker compose up -d` gives a healthy Postgres container.
+- [x] `dotnet run` → `https://localhost:7180/health` returns `Healthy`.
 - [ ] CI is green on `main`.
 
 ---
@@ -371,7 +372,7 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 | Milestone | Status | PR | Notes |
 | --- | --- | --- | --- |
-| M0 | Not started | | |
+| M0 | Done | | SDK 10.0.115 (1xx band); xUnit v3 on Microsoft Testing Platform; tool manifest in `.config/`; Dependabot also covers the SDK and security updates |
 | M1 | Not started | | |
 | M2 | Not started | | |
 | M3 | Not started | | |

@@ -1,6 +1,6 @@
 # 01 – Product Scope
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** [02 – Architecture](02-architecture.md) · [03 – Data model](03-data-model.md) · [04 – API spec](04-api-spec.md)
 
 This document defines **what** Ipamo v1 does and why. It describes business rules in product terms. Their exact data and API form lives in docs 03 and 04, and if those docs ever disagree with this one, this one wins until it is changed.

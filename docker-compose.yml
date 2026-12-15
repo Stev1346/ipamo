@@ -1,0 +1,31 @@
+# Local PostgreSQL for development (docs/07-build-plan.md M0 step 5, ADR-0002).
+# Integration tests don't use this: Testcontainers starts its own throwaway container.
+#   docker compose up -d      start (data survives restarts in the named volume)
+#   docker compose ps         "db" should show (healthy)
+#   docker compose down       stop, keep data
+name: ipamo
+
+services:
+  db:
+    # Pinned to a major version (doc 05 §10); Dependabot proposes minor/patch bumps.
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ipamo
+      POSTGRES_DB: ipamo
+      # Fail fast with a clear message instead of starting a database with no password.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (copy .env.example)}
+    ports:
+      # 5433 avoids clashing with a Postgres.app/Homebrew server on 5432 (doc 08 §6).
+      # Bound to 127.0.0.1 so the database is reachable from this Mac only, not the network.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipamo -d ipamo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  pgdata:

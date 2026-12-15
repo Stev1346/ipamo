@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Ipamo.Api/Ipamo.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Ipamo.IntegrationTests/Ipamo.IntegrationTests.csproj" />
+    <Project Path="tests/Ipamo.UnitTests/Ipamo.UnitTests.csproj" />
+  </Folder>
+</Solution>

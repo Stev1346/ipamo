@@ -1,6 +1,6 @@
 # 05 – Auth & Security
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** [02 – Architecture](02-architecture.md) · [03 – Data model](03-data-model.md) · [04 – API spec](04-api-spec.md) · [ADR-0004](decisions/0004-jwt-with-identity.md)
 
 This document defines how Ipamo authenticates owners, keeps each owner's data private, validates input and handles secrets. Where it gives a number (a lifetime, limit or length), that number is the spec: code and tests use it exactly.
@@ -230,7 +230,9 @@ Log level: `Information` by default, and `Warning` for auth anomalies. EF Core S
 ## 10. Dependencies and supply chain
 
 - NuGet Audit is on (`<NuGetAudit>true</NuGetAudit>`, `<NuGetAuditMode>all</NuGetAuditMode>`), and vulnerability warnings are treated as errors in CI.
-- Dependabot keeps NuGet packages, GitHub Actions and the `postgres` Docker image updated, opening weekly pull requests.
+- Dependabot keeps NuGet packages, the .NET SDK in `global.json` (within the 10.0.1xx feature band), GitHub Actions and the `postgres` Docker image updated, opening weekly pull requests. Major-version bumps that track the .NET version are ignored, because moving to a new .NET major is a deliberate change.
+- Dependabot alerts and security updates are enabled on the repository, so a vulnerability advisory opens a fix PR straight away instead of waiting for the weekly run.
+- GitHub Actions are pinned to a full commit SHA with the version in a comment, so a moved tag can't change what CI runs.
 - Packages are added only with a stated reason in the pull request. Prefer Microsoft-maintained packages over third-party ones (doc 02 §5).
 - The `postgres` image is pinned to a major version (`postgres:17`).
 

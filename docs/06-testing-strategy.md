@@ -1,6 +1,6 @@
 # 06 – Testing Strategy
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** [01 – Product scope](01-product-scope.md) (BR-xx) · [02 – Architecture](02-architecture.md) §2.2, §4 · [03 – Data model](03-data-model.md) §5 · [05 – Auth & security](05-auth-and-security.md)
 
 This document defines what gets tested, at which level, with which tools, and lists the concrete test cases for every business rule. A feature isn't done until its cases here pass (§10).
