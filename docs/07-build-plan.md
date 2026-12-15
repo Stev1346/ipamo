@@ -372,7 +372,7 @@ The estimates assume you write the code with Claude Code guiding and reviewing. 
 
 | Milestone | Status | PR | Notes |
 | --- | --- | --- | --- |
-| M0 | Done | | SDK 10.0.115 (1xx band); xUnit v3 on Microsoft Testing Platform; tool manifest in `.config/`; Dependabot also covers the SDK and security updates |
+| M0 | Done | [#1](https://github.com/Stev1346/ipamo/pull/1) | SDK 10.0.115 (1xx band); xUnit v3 on Microsoft Testing Platform; tool manifest in `.config/`; Dependabot also covers the SDK and security updates |
 | M1 | Not started | | |
 | M2 | Not started | | |
 | M3 | Not started | | |
