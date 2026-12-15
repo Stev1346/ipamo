@@ -1,0 +1,25 @@
+// Shared VS Code settings for Ipamo (docs/08-dev-setup-mac.md §7).
+// Formatting rules themselves live in .editorconfig; these settings only make the editor apply them.
+{
+  // Open the solution automatically, so C# Dev Kit's Solution Explorer finds all three projects.
+  "dotnet.defaultSolution": "Ipamo.slnx",
+
+  // Format on save uses .editorconfig, so files are tidy before the build's style rules see them.
+  "editor.formatOnSave": true,
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp"
+  },
+
+  // The tests run on Microsoft Testing Platform (global.json "test" section), not VSTest.
+  "dotnet.testWindow.useTestingPlatformProtocol": true,
+
+  // Hide build output from the file tree and search results.
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}

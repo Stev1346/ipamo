@@ -1,0 +1,4 @@
+@hostAddress = https://localhost:7180
+
+### Health check (anonymous; plain-text "Healthy")
+GET {{hostAddress}}/health

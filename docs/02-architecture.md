@@ -1,6 +1,6 @@
 # 02 – Architecture
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** [01 – Product scope](01-product-scope.md) · [03 – Data model](03-data-model.md) · [05 – Auth & security](05-auth-and-security.md) · [ADRs](decisions/)
 
 This document describes how Ipamo is put together and why. The guiding principle is **the simplest structure that keeps the business rules correct, testable and easy to find, while making a later move to Clean Architecture a mechanical step rather than a rewrite.** Every pattern here has to earn its place. §9 lists what was deliberately left out, and §10 shows how the split into separate projects works when the time comes.

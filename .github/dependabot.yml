@@ -1,0 +1,53 @@
+# Weekly update PRs for NuGet packages, local tools, GitHub Actions and the postgres image
+# (docs/05-auth-and-security.md §10).
+version: 2
+
+updates:
+  # NuGet packages in the .csproj files.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # One PR for all minor and patch bumps, rather than one per package.
+      nuget-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # These packages' major version follows the .NET major version. The project targets
+      # net10.0, so 11.x would not restore. Moving to .NET 11 is a deliberate change, not a bot PR.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Npgsql*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dotnet-ef"
+        update-types: ["version-update:semver-major"]
+
+  # The SDK version in global.json, so security patches reach this repo without anyone checking.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # Stay on the 10.0.1xx feature band that global.json's rollForward: latestPatch assumes.
+      # Semver reads 10.0.115 as patch 115, so 10.0.404 or 11.0.100 can only be blocked by range.
+      - dependency-name: "*"
+        versions: [">= 10.0.200"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  # The postgres image in docker-compose.yml.
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # Pinned to a major version (doc 05 §10). Moving to 18 needs a data migration, not a bot PR.
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]

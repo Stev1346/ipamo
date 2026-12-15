@@ -1,6 +1,6 @@
 # 08 – Development Setup (macOS)
 
-> **Status:** Draft for approval · **Applies to:** v1
+> **Status:** Approved · **Applies to:** v1
 > **Related:** [README](../README.md) (running the app) · [07 – Build plan](07-build-plan.md) (M0)
 
 This is a one-time setup for a Mac (Apple Silicon or Intel) to build, run and test Ipamo. Every tool has a command that verifies it. Once all the checks in §9 pass, go to the README.
@@ -105,7 +105,7 @@ If you already have Postgres.app or a Homebrew PostgreSQL server on port 5432, i
 code --install-extension ms-dotnettools.csdevkit         # C# Dev Kit: solution explorer, test explorer
 code --install-extension ms-dotnettools.csharp           # C# language support (installed with Dev Kit)
 code --install-extension ms-ossdata.vscode-pgsql         # PostgreSQL: browse tables, run queries
-code --install-extension ms-azuretools.vscode-docker     # Containers: see and manage containers
+code --install-extension ms-azuretools.vscode-containers # Containers: see and manage containers (formerly "Docker")
 code --install-extension EditorConfig.EditorConfig       # respects the repo's .editorconfig
 code --install-extension humao.rest-client               # run .http request files
 code --install-extension DavidAnson.vscode-markdownlint  # keeps the docs tidy
@@ -144,7 +144,7 @@ docker info --format '{{.ServerVersion}}'
 docker compose version
 psql --version
 code --version | head -1
-code --list-extensions | grep -E 'csdevkit|vscode-pgsql|vscode-docker'
+code --list-extensions | grep -E 'csdevkit|vscode-pgsql|vscode-containers'
 claude --version
 openssl rand -base64 8      # LibreSSL ships with macOS; used to generate secrets
 ```
